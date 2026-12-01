@@ -82,4 +82,4 @@ This is a transparent project-specific rule for prioritizing further investigati
 
 ## Latest GitHub Actions validation
 
-Latest verified successful main-branch workflow run checked on 26 November 2026: [GitHub Actions run #45798096231](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/runs/45798096231). This run verifies the checks configured in this repository's workflow; it does not replace manual testing of features outside CI.
+Latest verified successful main-branch workflow run checked on 26 November 2026: [GitHub Actions run #45802341699](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/runs/45802341699). This run verifies the checks configured in this repository's workflow; it does not replace manual testing of features outside CI.
