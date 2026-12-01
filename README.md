@@ -55,6 +55,17 @@ The filenames above match the files currently stored in this repository. The sup
 
 The notebook downloads the CSV automatically using KaggleHub. The CSV does not need to be uploaded manually before the first run. Internet access is required for the package installation and dataset download.
 
+## Reusable analysis functions and tests
+
+The notebook uses `src/employee_attrition.py` for analytical-copy cleaning, attrition-rate tables, Wilson confidence intervals and Benjamini-Hochberg FDR adjustment. The raw IBM HR dataset remains unchanged. These are descriptive EDA and statistical helpers, not a trained attrition prediction model.
+
+Run the helper tests from the repository root:
+
+```bash
+python -m pytest -q
+```
+
+
 ## Dataset and reproducibility
 
 **Kaggle dataset identifier:** `pavansubhasht/ibm-hr-analytics-attrition-dataset`  
