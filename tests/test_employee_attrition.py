@@ -90,3 +90,35 @@ def test_benjamini_hochberg_handles_empty_values():
 def test_benjamini_hochberg_rejects_invalid_values(values):
     with pytest.raises(ValueError):
         benjamini_hochberg(values)
+
+
+@pytest.mark.parametrize("value", ["yes", "Unknown", ""])
+def test_attrition_rate_table_rejects_unexpected_attrition_labels(value):
+    frame = pd.DataFrame({"Department": ["Sales", "HR"], "Attrition": ["Yes", "No"]})
+    frame.loc[0, "Attrition"] = value
+    with pytest.raises(ValueError, match="only 'Yes' or 'No'"):
+        attrition_rate_table(frame, "Department")
+
+
+def test_attrition_rate_table_rejects_missing_attrition_values():
+    frame = pd.DataFrame({"Department": ["Sales", "HR"], "Attrition": ["Yes", None]})
+    with pytest.raises(ValueError, match="Attrition contains missing"):
+        attrition_rate_table(frame, "Department")
+
+
+@pytest.mark.parametrize("threshold", [0, -1, 1.5, True])
+def test_attrition_rate_table_requires_positive_integer_threshold(threshold):
+    frame = pd.DataFrame({"Department": ["Sales"], "Attrition": ["Yes"]})
+    with pytest.raises(ValueError, match="positive integer"):
+        attrition_rate_table(frame, "Department", small_group_threshold=threshold)
+
+
+@pytest.mark.parametrize("successes,total", [(1.5, 3), (1, 2.5), (1, 0)])
+def test_wilson_interval_rejects_non_integer_or_inconsistent_counts(successes, total):
+    with pytest.raises(ValueError):
+        wilson_interval(successes, total)
+
+
+def test_wilson_interval_rejects_non_finite_z():
+    with pytest.raises(ValueError, match="finite and positive"):
+        wilson_interval(1, 2, z=np.nan)
