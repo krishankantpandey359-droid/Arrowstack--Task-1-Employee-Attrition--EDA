@@ -56,8 +56,19 @@ def attrition_rate_table(frame, group_col, small_group_threshold=30):
     missing = sorted(required.difference(frame.columns))
     if missing:
         raise ValueError(f"Required columns are missing: {missing}")
-    if small_group_threshold < 1:
-        raise ValueError("small_group_threshold must be at least 1")
+    if (
+        isinstance(small_group_threshold, bool)
+        or not isinstance(small_group_threshold, (int, np.integer))
+        or small_group_threshold < 1
+    ):
+        raise ValueError("small_group_threshold must be a positive integer")
+    if frame[group_col].isna().any():
+        raise ValueError(f"{group_col} contains missing group labels")
+    if frame["Attrition"].isna().any():
+        raise ValueError("Attrition contains missing values")
+    unexpected = sorted(set(frame["Attrition"].unique()) - {"Yes", "No"})
+    if unexpected:
+        raise ValueError(f"Attrition must contain only 'Yes' or 'No'; found: {unexpected}")
 
     grouped = frame.groupby(group_col, dropna=False, observed=True)
     result = grouped["Attrition"].agg(
@@ -78,12 +89,19 @@ def attrition_rate_table(frame, group_col, small_group_threshold=30):
 
 def wilson_interval(successes, total, z=1.96):
     """Return the Wilson score interval for a binomial proportion."""
+    if (
+        isinstance(total, bool) or not isinstance(total, (int, np.integer))
+        or isinstance(successes, bool) or not isinstance(successes, (int, np.integer))
+    ):
+        raise ValueError("successes and total must be integers")
     if total == 0:
-        return (np.nan, np.nan)
+        if successes == 0:
+            return (np.nan, np.nan)
+        raise ValueError("Require 0 <= successes <= total and total > 0")
     if total < 0 or successes < 0 or successes > total:
         raise ValueError("Require 0 <= successes <= total and total > 0")
-    if z <= 0:
-        raise ValueError("z must be positive")
+    if not np.isfinite(z) or z <= 0:
+        raise ValueError("z must be finite and positive")
 
     proportion = successes / total
     denominator = 1 + (z**2 / total)
