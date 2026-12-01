@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -32,6 +32,8 @@ jobs:
           assert code_cells, "Notebook has no executable code cells"
           print(f"Notebook valid: {len(nb.cells)} cells, {len(code_cells)} code cells")
           PY
+      - name: Run employee attrition helper unit tests
+        run: python -m pytest -q
       - name: Execute complete notebook
         run: |
           NOTEBOOK="$(find . -maxdepth 1 -name '*.ipynb' -print -quit)"

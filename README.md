@@ -1,5 +1,10 @@
 # Employee Attrition Analysis
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/workflows/notebook-checks.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/workflows/notebook-checks.yml)
+
+
 ## Comprehensive Exploratory Data Analysis (EDA)
 
 **Project:** Employee Attrition Analysis  
@@ -50,6 +55,17 @@ The filenames above match the files currently stored in this repository. The sup
 
 The notebook downloads the CSV automatically using KaggleHub. The CSV does not need to be uploaded manually before the first run. Internet access is required for the package installation and dataset download.
 
+## Reusable analysis functions and tests
+
+The notebook uses `src/employee_attrition.py` for analytical-copy cleaning, attrition-rate tables, Wilson confidence intervals and Benjamini-Hochberg FDR adjustment. The raw IBM HR dataset remains unchanged. These are descriptive EDA and statistical helpers, not a trained attrition prediction model.
+
+Run the helper tests from the repository root:
+
+```bash
+python -m pytest -q
+```
+
+
 ## Dataset and reproducibility
 
 **Kaggle dataset identifier:** `pavansubhasht/ibm-hr-analytics-attrition-dataset`  
@@ -79,7 +95,3 @@ This is a transparent project-specific rule for prioritizing further investigati
 - Observed associations do not establish cause and effect.
 - Priority labels are exploratory and should not be used alone for employee-level decisions.
 - The notebook requires internet access to install dependencies and download the Kaggle dataset. Install the pinned project dependency ranges with `python -m pip install -r requirements.txt` before running locally. GitHub Actions validates the notebook format and executes all cells on pushes and pull requests.
-
-## Latest GitHub Actions validation
-
-Latest verified successful main-branch workflow run checked on 26 November 2026: [GitHub Actions run #45798096231](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/runs/45798096231). This run verifies the checks configured in this repository's workflow; it does not replace manual testing of features outside CI.
