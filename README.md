@@ -1,5 +1,10 @@
 # Employee Attrition Analysis
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/workflows/notebook-checks.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/workflows/notebook-checks.yml)
+
+
 ## Comprehensive Exploratory Data Analysis (EDA)
 
 **Project:** Employee Attrition Analysis  
@@ -79,7 +84,3 @@ This is a transparent project-specific rule for prioritizing further investigati
 - Observed associations do not establish cause and effect.
 - Priority labels are exploratory and should not be used alone for employee-level decisions.
 - The notebook requires internet access to install dependencies and download the Kaggle dataset. Install the pinned project dependency ranges with `python -m pip install -r requirements.txt` before running locally. GitHub Actions validates the notebook format and executes all cells on pushes and pull requests.
-
-## Latest GitHub Actions validation
-
-Latest verified successful main-branch workflow run checked on 26 November 2026: [GitHub Actions run #45798096231](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/runs/45798096231). This run verifies the checks configured in this repository's workflow; it does not replace manual testing of features outside CI.
