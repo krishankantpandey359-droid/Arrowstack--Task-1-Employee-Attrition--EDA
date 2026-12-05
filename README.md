@@ -98,4 +98,4 @@ This is a transparent project-specific rule for prioritizing further investigati
 
 ## Latest GitHub Actions validation
 
-Latest successful main-branch GitHub Actions run verified on 1 December 2026: [run #46624293580](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/runs/46624293580). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #47533172330](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/runs/47533172330). This confirms the configured automated checks for that commit, not every manual or deployment feature.
