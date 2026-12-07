@@ -96,6 +96,6 @@ This is a transparent project-specific rule for prioritizing further investigati
 - Priority labels are exploratory and should not be used alone for employee-level decisions.
 - The notebook requires internet access to install dependencies and download the Kaggle dataset. Install the pinned project dependency ranges with `python -m pip install -r requirements.txt` before running locally. GitHub Actions validates the notebook format and executes all cells on pushes and pull requests.
 
-## Latest GitHub Actions validation
+## GitHub Actions status
 
-Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #47533172330](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions/runs/47533172330). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+For current workflow status and full run history, see the [GitHub Actions page](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA/actions). The CI badge above links to the configured workflow.
