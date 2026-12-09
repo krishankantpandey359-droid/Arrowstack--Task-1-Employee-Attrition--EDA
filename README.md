@@ -42,6 +42,12 @@ The filenames above match the files currently stored in this repository. The sup
 - Summarizes findings, investigation priorities, business recommendations, responsible-use considerations, and limitations.
 - Includes automated validation, reproducibility notes, rubric coverage, and a viva/demo explanation.
 
+## How this project differs from the companion employee analytics repository
+
+This repository focuses on statistical exploratory analysis of the IBM HR benchmark: data-quality checks, group-rate comparisons, Wilson confidence intervals, effect sizes, Chi-square and Mann-Whitney tests, and Benjamini-Hochberg false-discovery-rate adjustment. It is a descriptive EDA project, not a trained attrition prediction model.
+
+The companion [Employee Data Science Project](https://github.com/krishankantpandey359-droid/Employee-Data-Science-Project) focuses on reusable schema validation, Python analysis functions, a command-line reporting pipeline, supplementary sample-data exercises, and SQLite business queries. Both projects use the same IBM HR benchmark, so they should be presented as complementary analyses rather than independent evidence from separate datasets.
+
 ## How to run in Google Colab
 
 1. Upload or open the notebook file listed above in Google Colab.
